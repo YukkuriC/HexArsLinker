@@ -1,14 +1,15 @@
 package io.yukkuric.hex_ars_link.hexparse
 
-import at.petrak.hexcasting.api.casting.iota.Iota
 import com.hollingsworth.arsnouveau.ArsNouveau
 import com.hollingsworth.arsnouveau.api.registry.GlyphRegistry
 import io.yukkuric.hex_ars_link.iota.GlyphIota
+import io.yukkuric.hexparse.legacy.toNbt
 import io.yukkuric.hexparse.parsers.str2nbt.BaseConstParser.Prefix
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.resources.ResourceLocation
 
 object Code2Glyph : Prefix("glyph_") {
-    override fun parse(node: String): Iota {
+    override fun parse(node: String): CompoundTag {
         var path = node.substring(6)
         var namespace: String
         var colonIdx = path.indexOf(":")
@@ -28,6 +29,6 @@ object Code2Glyph : Prefix("glyph_") {
         if (payload == null) payload = ResourceLocation.tryBuild(namespace, path)!!
 
         // direct iota
-        return GlyphIota(payload)
+        return GlyphIota(payload).toNbt()
     }
 }
