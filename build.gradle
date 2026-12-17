@@ -100,6 +100,11 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
     mavenLocal()
+    maven {
+        name = 'My Proxy'
+        url = 'http://localhost:3721/'
+        allowInsecureProtocol = true
+    }
     maven { url 'https://maven.blamejared.com' }
     maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
     mavenCentral()

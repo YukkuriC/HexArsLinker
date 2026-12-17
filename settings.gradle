@@ -1,6 +1,11 @@
 pluginManagement {
     repositories {
         mavenLocal()
+        maven {
+            name = 'My Proxy'
+            url = 'http://localhost:3721/'
+            allowInsecureProtocol = true
+        }
         gradlePluginPortal()
         maven { url = 'https://maven.neoforged.net/releases' }
     }
